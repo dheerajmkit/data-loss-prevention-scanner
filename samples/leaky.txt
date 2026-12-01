@@ -1,0 +1,9 @@
+Customer onboarding export — DO NOT SHARE (fictional sample data)
+
+Name: Jane Doe
+SSN: 123-45-6789
+Card: 4111-1111-1111-1111
+Email: jane.doe@acme.example
+AWS key: AKIAIOSFODNN7EXAMPLE
+api_key = "sk-live-9f2b7c4d1a"
+IBAN: GB29NWBK60161331926819

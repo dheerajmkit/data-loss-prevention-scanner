@@ -1,0 +1,5 @@
+Meeting notes — Q3 planning (fictional sample data)
+
+Attendees: Alice, Bob, Carol.
+Action items: finalize the roadmap, review the hiring plan.
+No sensitive data in this file.
