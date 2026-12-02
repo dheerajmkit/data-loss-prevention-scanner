@@ -18,10 +18,22 @@ No dependencies to install — the standard library is all you need:
 python3 run.py samples/leaky.txt
 python3 run.py samples/clean.txt
 python3 run.py samples/
+python3 run.py samples/ --allowlist samples/allowlist.txt
+python3 run.py samples/ --include txt --exclude md
 ```
 
 Exit codes: `2` = usage error or unreadable path, `1` = at least one
 high-severity match, `0` = no high-severity matches.
+
+## Day-2 scope
+
+- Allowlist (`--allowlist`): regexes for known-safe values (test data,
+  false positives) suppress matching findings. Raw values are never
+  printed — output stays masked.
+- Extension filters (`--include` / `--exclude`): limit scans to
+  chosen file types.
+
+## Day-1 scope
 
 ## Day-1 scope
 

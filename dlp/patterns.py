@@ -42,7 +42,12 @@ def mask(value):
 
 
 def find_matches(text):
-    """Return matches in one text blob: {pattern, severity, value, line}."""
+    """Return matches in one text blob.
+
+    Each match has pattern, severity, value (masked for display), line,
+    and _raw (the unmasked value, for allowlist checks only — callers
+    must strip it before reporting).
+    """
     matches = []
     for line_no, line in enumerate(text.splitlines(), 1):
         for name, regex, severity, validator in PATTERNS:
@@ -52,6 +57,6 @@ def find_matches(text):
                     continue
                 matches.append({
                     "pattern": name, "severity": severity,
-                    "value": mask(value), "line": line_no,
+                    "value": mask(value), "line": line_no, "_raw": value,
                 })
     return matches

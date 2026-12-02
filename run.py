@@ -14,6 +14,7 @@ import os
 import sys
 
 from dlp.scanner import scan_path
+from dlp.filters import load_allowlist
 from dlp.report import summarize, render_text, render_json
 
 
@@ -22,6 +23,12 @@ def main(argv=None):
     parser.add_argument("paths", nargs="+", help="file(s) or directorie(s)")
     parser.add_argument("--json", action="store_true",
                         help="emit findings as JSON")
+    parser.add_argument("--allowlist",
+                        help="file of regexes for known-safe values")
+    parser.add_argument("--include",
+                        help="comma-separated extensions to scan, e.g. txt,md")
+    parser.add_argument("--exclude",
+                        help="comma-separated extensions to skip, e.g. log")
     args = parser.parse_args(argv)
 
     for path in args.paths:
@@ -29,9 +36,22 @@ def main(argv=None):
             print(f"error: no such path: {path}", file=sys.stderr)
             return 2
 
+    allowlist = None
+    if args.allowlist:
+        try:
+            allowlist = load_allowlist(args.allowlist)
+        except OSError as exc:
+            print(f"error: cannot read allowlist: {exc}", file=sys.stderr)
+            return 2
+    include_exts = {e.strip().lower() for e in args.include.split(",")} \
+        if args.include else None
+    exclude_exts = {e.strip().lower() for e in args.exclude.split(",")} \
+        if args.exclude else None
+
     findings = []
     for path in args.paths:
-        findings.extend(scan_path(path))
+        findings.extend(scan_path(path, allowlist, include_exts,
+                                  exclude_exts))
 
     source = ", ".join(args.paths)
     if args.json:
